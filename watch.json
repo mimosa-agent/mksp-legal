@@ -1,0 +1,43 @@
+{
+ "product": "MKSP legal pages",
+ "project": "MKSP",
+ "parts": [
+  "web"
+ ],
+ "checks": [
+  {
+   "id": "mksp-legal-web",
+   "class": "web",
+   "says": "every legal and support page the store listings link to opens with the right text",
+   "run": [
+    "python3",
+    "{meta}/watch/checks/answers.py",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hybrid/privacy/=プライバシーポリシー",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hybrid/terms/=利用規約",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hybrid/support/=サポート",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hybrid/tokushoho/=特定商取引法に基づく表記",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hiroshi/privacy/=プライバシーポリシー",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hiroshi/terms/=利用規約",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hiroshi/support/=サポート",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hiroshi/tokushoho/=特定商取引法に基づく表記",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/ailatte/privacy/=プライバシーポリシー",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/ailatte/terms/=利用規約",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/ailatte/support/=サポート",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/ailatte/tokushoho/=特定商取引法に基づく表記",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/tomoza/support/=サポート",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/tomoza/tokushoho/=特定商取引法に基づく表記",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/fifth-floor/tokushoho/=特定商取引法に基づく表記",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/fifth-floor/beta/privacy/=Privacy Policy",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/fifth-floor/beta/terms/=Terms of Use",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hagumori/privacy/=Privacy Policy",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/hybrid/beta/privacy/=プライバシーポリシー",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/fairway/beta/privacy/=Privacy Policy",
+    "TEXT:https://mimosa-agent.github.io/mksp-legal/fairway/privacy/=fairway.tokyo"
+   ],
+   "every": "15m",
+   "fix": "GitHub Pages: repo Actions tab (pages build) and Settings > Pages; a bad edit: git revert and push main",
+   "origin": "safety review 2026-12-29: no alarm on this site",
+   "state": "live"
+  }
+ ]
+}
