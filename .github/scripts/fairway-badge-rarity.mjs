@@ -58,6 +58,12 @@ export function buildRarity(golfers, counts, now, ids = null) {
   return { version: 1, updatedAt: now.toISOString(), ready, pct };
 }
 
+// Well-formed badge names that are not in the list: a badge added to the app but not to
+// fairway-badge-ids.json would otherwise be dropped with no sign. Names only, never counts.
+export function skippedBadgeIds(counts, ids) {
+  return Object.keys(counts).filter((id) => /^[a-z0-9_]{1,40}$/.test(id) && ids && !ids.has(id)).sort();
+}
+
 // Same content apart from the date: nothing to publish.
 export function sameContent(a, b) {
   return !!a && !!b && a.ready === b.ready && JSON.stringify(a.pct) === JSON.stringify(b.pct);
@@ -70,7 +76,11 @@ async function hogql(host, project, key, query) {
     body: JSON.stringify({ query: { kind: "HogQLQuery", query } }),
   });
   if (!res.ok) throw new Error(errorLine(res.status));
-  return (await res.json()).results;
+  try {
+    return (await res.json()).results;
+  } catch {
+    throw new Error(`PostHog answered ${res.status} but not with data`);
+  }
 }
 
 async function main() {
@@ -91,6 +101,8 @@ async function main() {
   const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   checkNext(prev, next);
   // This repo is public, and so are its Actions logs: never print the number of golfers.
+  const skipped = skippedBadgeIds(counts, IDS);
+  if (skipped.length) console.log(`Skipped ${skipped.length} badge name(s) not in fairway-badge-ids.json: ${skipped.slice(0, 20).join(", ")}`);
   console.log(`Ready: ${next.ready}; badges with a %: ${Object.keys(next.pct).length}`);
   if (sameContent(prev, next)) return console.log("No change.");
   writeFileSync(OUT, JSON.stringify(next, null, 2) + "\n");

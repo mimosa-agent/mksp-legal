@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buildRarity, checkHost, checkNext, errorLine, MIN_GOLFERS, rarityQuery, sameContent } from "./fairway-badge-rarity.mjs";
+import { buildRarity, checkHost, checkNext, errorLine, MIN_GOLFERS, rarityQuery, sameContent, skippedBadgeIds } from "./fairway-badge-rarity.mjs";
 
 const now = new Date("2026-10-05T03:17:00Z");
 
@@ -25,6 +25,11 @@ test("ignores ids that aren't badge ids", () => {
 test("ignores made-up badge names when a list of real badges is given", () => {
   const r = buildRarity(100, { hat_trick: 5, invented_badge: 9 }, now, new Set(["hat_trick"]));
   assert.deepEqual(r.pct, { hat_trick: 5 });
+});
+
+test("badge names missing from the list are reported, bad names and listed ones are not", () => {
+  const ids = new Set(["hat_trick"]);
+  assert.deepEqual(skippedBadgeIds({ hat_trick: 5, new_badge: 2, "<x>": 1 }, ids), ["new_badge"]);
 });
 
 test("only the date changing is not a change", () => {
