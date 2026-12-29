@@ -102,7 +102,7 @@ async function main() {
   checkNext(prev, next);
   // This repo is public, and so are its Actions logs: never print the number of golfers.
   const skipped = skippedBadgeIds(counts, IDS);
-  if (skipped.length) console.log(`Skipped ${skipped.length} badge name(s) not in fairway-badge-ids.json: ${skipped.slice(0, 20).join(", ")}`);
+  if (skipped.length) console.log(`Skipped ${skipped.length} badge name(s) not in fairway-badge-ids.json`);
   console.log(`Ready: ${next.ready}; badges with a %: ${Object.keys(next.pct).length}`);
   if (sameContent(prev, next)) return console.log("No change.");
   writeFileSync(OUT, JSON.stringify(next, null, 2) + "\n");
